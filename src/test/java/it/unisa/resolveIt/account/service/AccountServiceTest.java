@@ -7,12 +7,17 @@ import it.unisa.resolveIt.model.repository.ClienteRepository;
 import it.unisa.resolveIt.model.repository.OperatoreRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
+import org.junit.jupiter.params.provider.NullAndEmptySource;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.Optional;
+import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.anyString;
@@ -169,6 +174,13 @@ class AccountServiceTest {
         assertThrows(RuntimeException.class, () -> accountService.getUserByEmail(email));
     }
 
+    @ParameterizedTest
+    @NullAndEmptySource
+    void getUserByEmail_EmailNullOVuota(String email) {
+        assertThrows(RuntimeException.class, () -> accountService.getUserByEmail(email));
+        verifyNoInteractions(operatoreRepository, clienteRepository);
+    }
+
     // --- MODIFY USER ---
 
     /**
@@ -220,6 +232,26 @@ class AccountServiceTest {
         assertEquals("NewName", cli.getNome());
     }
 
+    @ParameterizedTest
+    @MethodSource("utentiConPasswordNonModificata")
+    void modifyUser_PasswordNullaOVuota(boolean operatore, String password) {
+        String email = operatore ? "op@test.com" : "cli@test.com";
+        MyProfileDTO dto = new MyProfileDTO();
+        dto.setEmail(email);
+        dto.setPassword(password);
+
+        when(operatoreRepository.findByEmail(email)).thenReturn(operatore ? new Operatore() : null);
+        if (!operatore) {
+            when(clienteRepository.findByEmail(email)).thenReturn(new Cliente());
+        }
+
+        assertFalse(accountService.modifyUser(dto));
+    }
+
+    private static Stream<Arguments> utentiConPasswordNonModificata() {
+        return Stream.of(Arguments.of(true, null), Arguments.of(false, ""));
+    }
+
     /**
      * Verifica che venga lanciata un'eccezione se le password (nuova e conferma) non coincidono per un Operatore.
      */
@@ -249,6 +281,15 @@ class AccountServiceTest {
 
         RuntimeException ex = assertThrows(RuntimeException.class, () -> accountService.modifyUser(dto));
         assertEquals("L'utente non è autorizzato alla modifica o non esiste.", ex.getMessage());
+    }
+
+    @Test
+    void modifyUser_DtoNull() {
+        RuntimeException exception = assertThrows(RuntimeException.class,
+                () -> accountService.modifyUser(null));
+
+        assertEquals("Dati profilo mancanti", exception.getMessage());
+        verifyNoInteractions(operatoreRepository, clienteRepository, passwordEncoder);
     }
 
     /**
