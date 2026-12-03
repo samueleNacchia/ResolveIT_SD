@@ -1,4 +1,4 @@
-# ResolveIt — Security Strategy & Policy 
+# ResolveIt — Security Strategy & Policy
 
 This document summarizes the security tools, CI/CD integration, and vulnerability management policies implemented for **ResolveIt**.
 
@@ -21,19 +21,17 @@ Static Application Security Testing is handled via **GitHub CodeQL** for Java (J
 
 ## 3. Dependabot Configuration
 
-Configured via `.github/dependabot.yml`:
-- **Scope & Schedule:** Monitors Maven dependencies (`pom.xml` in `/`) on a `daily` schedule, with a limit of 10 open pull requests.
-- **Ownership:** Pull requests are automatically assigned to and reviewed by `@samueleNacchia` and team collaborators with `deps:` commit prefixes.
+Configured via `.github/dependabot.yml` and monitored via a dedicated workflow:
+- **Automated Updates (`.github/dependabot.yml`):** Monitors Maven dependencies (`pom.xml` in `/`) on a `daily` schedule (limit of 10 open PRs), automatically assigned to `@samueleNacchia` and team collaborators with `deps:` commit prefixes.
+- **Alert Monitoring (`.github/workflows/dependabot-alerts.yml`):** Runs on every `push` to `main` (and manual dispatch) in an isolated workflow to query open Dependabot alerts via the GitHub API without expanding permissions on the main CI pipeline.
 
 ---
 
 ## 4. Security Integration in CI/CD
 
-Security checks run inside the main CI workflow (`ResolveIt CI Workflow`) on a single runner to avoid redundant builds:
-1. **Build & Test:** CodeQL traces the `mvn verify` build and integration tests, followed by JUnit and JaCoCo coverage reporting.
-2. **Security Checks:** Executes CodeQL static analysis and queries open Dependabot alerts via the GitHub API.
-3. **Non-Blocking Dependabot Policy:** Open Dependabot alerts are logged without failing the build (`exit 1` omitted) to avoid a deadlock that would prevent security update PRs from passing CI and being merged.
-4. **Release Gate:** The `Upload JAR artifact` step runs only if all functional tests and CodeQL checks succeed.
+Security responsibilities are split to preserve the **Principle of Least Privilege** and avoid redundant builds:
+1. **Build, Test & CodeQL (`ci.yml`):** Runs on a single runner with minimal permissions (`contents: read`, `security-events: write`). CodeQL traces `mvn verify`, followed by JUnit and JaCoCo coverage reporting, and completes static analysis before uploading the `.jar` release artifact.
+2. **Decoupled Alert Check (`dependabot-alerts.yml`):** Executes independently on `push` to `main` to check and log open vulnerability alerts without blocking PR merges or artifact generation.
 
 ---
 
