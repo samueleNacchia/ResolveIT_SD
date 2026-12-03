@@ -11,6 +11,7 @@ import java.time.LocalDateTime;
 public class Ticket {
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    //@ spec_public nullable
     private Long ID_T;
 
     @NotBlank(message = "Il titolo è obbligatorio e non può essere vuoto")
@@ -52,6 +53,8 @@ public class Ticket {
     @Enumerated(EnumType.STRING)
     private Stato stato;
 
+    //@ public invariant ID_T == null || ID_T >= 0;
+
     public Ticket() {}
 
     public Ticket(String titolo, Cliente cliente, LocalDateTime dataCreazione, LocalDateTime dataAnnullamento, LocalDateTime dataInCarico, LocalDateTime dataResolved, byte[] allegato, String descrizione) {
@@ -70,6 +73,9 @@ public class Ticket {
     }
 
     public void setID_T(Long ID_T) {
+        if (ID_T != null && ID_T < 0) {
+            throw new IllegalArgumentException("ID ticket non valido");
+        }
         this.ID_T = ID_T;
     }
 

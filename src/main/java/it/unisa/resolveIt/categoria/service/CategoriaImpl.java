@@ -10,7 +10,6 @@ import java.util.Optional;
 
 @Service
 public class CategoriaImpl implements CategoriaService {
-
     //@ spec_public nullable
     @Autowired
     private CategoriaRepository categoriaRepository;

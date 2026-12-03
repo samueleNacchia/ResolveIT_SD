@@ -22,7 +22,6 @@ import java.util.Optional;
 
 @Service
 public class TicketImpl implements TicketService {
-
     //@ spec_public nullable
     @Autowired
     private TicketRepository ticketRepository;

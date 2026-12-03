@@ -14,7 +14,6 @@ import java.util.Optional;
 
 @Service
 public class AccountImpl implements AccountService {
-
     //@ spec_public nullable
     @Autowired
     private ClienteRepository clienteRepository;

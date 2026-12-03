@@ -11,11 +11,14 @@ import java.util.Objects;
 @Entity
 public class Categoria {
     @Id @GeneratedValue (strategy = GenerationType.IDENTITY)
+    //@ spec_public
     private long ID_C;
     @NotBlank @Pattern(regexp = "^[A-ZÀ-ÿa-z\\s]{3,50}$")
     private String nome;
     @Column(nullable= false)
     private boolean stato;
+    
+    //@ public invariant ID_C >= 0;
 
     public Categoria() {
     }
@@ -66,6 +69,9 @@ public class Categoria {
     }
 
     public void setID_C(int ID_C) {
+        if (ID_C < 0) {
+            throw new IllegalArgumentException("ID categoria non valido");
+        }
         this.ID_C = ID_C;
     }
     public boolean disable  (){
