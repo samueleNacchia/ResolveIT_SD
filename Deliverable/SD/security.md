@@ -23,7 +23,7 @@ Static Application Security Testing is handled via **GitHub CodeQL** for Java (J
 
 Configured via `.github/dependabot.yml` and monitored via a dedicated workflow:
 - **Automated Updates (`.github/dependabot.yml`):** Monitors Maven dependencies (`pom.xml` in `/`) on a `daily` schedule (limit of 10 open PRs), automatically assigned to `@samueleNacchia` and team collaborators with `deps:` commit prefixes.
-- **Alert Monitoring (`.github/workflows/dependabot-alerts.yml`):** Runs on every `push` to `main` and `develop` (and manual dispatch) in an isolated workflow using read-only permissions (`security-events: read`) to query open Dependabot alerts via the GitHub API without expanding permissions on the main CI pipeline.
+- **Alert Monitoring (`.github/workflows/dependabot-alerts.yml`):** Runs on every `push` to `main` and `develop` (and manual dispatch) on a lightweight runner (`ubuntu-slim`). Because the default `GITHUB_TOKEN` cannot access the Dependabot Alerts REST endpoint, it authenticates via a scoped Fine-grained Personal Access Token (`DEPENDABOT_TOKEN` with `Dependabot alerts: Read-only` access) while revoking all default workflow permissions (`permissions: {}`).
 
 ---
 
@@ -31,7 +31,7 @@ Configured via `.github/dependabot.yml` and monitored via a dedicated workflow:
 
 Security responsibilities are split to preserve the **Principle of Least Privilege** and avoid redundant builds:
 1. **Build, Test & CodeQL (`ci.yml`):** Runs on a single runner with minimal permissions (`contents: read`, `security-events: write`). CodeQL traces `mvn verify`, followed by JUnit and JaCoCo coverage reporting, and completes static analysis before uploading the `.jar` release artifact.
-2. **Decoupled Alert Check (`dependabot-alerts.yml`):** Executes independently on `push` to `main` and `develop` with `security-events: read` to check and log open vulnerability alerts without blocking PR merges or artifact generation.
+2. **Decoupled Alert Check (`dependabot-alerts.yml`):** Executes independently on `push` to `main` and `develop` using `permissions: {}` and the read-only `DEPENDABOT_TOKEN` secret to query open vulnerability alerts, failing the workflow (`exit 1`) if any open alerts are detected without coupling elevated token scopes to the main CI pipeline.
 
 ---
 
@@ -39,7 +39,7 @@ Security responsibilities are split to preserve the **Principle of Least Privile
 
 - **Prioritization:** `Critical` and `High` vulnerabilities are remediated within 24–48 hours; `Medium` and `Low` issues are addressed in regular development cycles.
 - **Dependabot PRs:** Every dependency PR triggers the full CI and CodeQL pipeline and is merged once checks pass.
-- **Secrets Management:** Sensitive values are stored exclusively in GitHub Encrypted Secrets. Any leaked secret is immediately revoked and rotated.
+- **Secrets Management:** Sensitive values and scoped tokens (such as `DEPENDABOT_TOKEN`) are stored exclusively in GitHub Encrypted Secrets. Any leaked secret is immediately revoked and rotated.
 
 ---
 
