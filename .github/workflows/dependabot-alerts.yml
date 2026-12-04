@@ -5,8 +5,7 @@ on:
   push:
     branches: [ main, develop ]
 
-permissions:
-  security-events: read
+permissions: {}
 
 jobs:
   alert:
@@ -14,7 +13,7 @@ jobs:
     steps:
       - name: Check for Dependabot alerts
         run: |
-          ALERTS=$(gh api --paginate repos/${{ github.repository }}/dependabot/alerts --jq '[.[] | select(.state=="open")] | length')
+          ALERTS=$(gh api repos/${{ github.repository }}/dependabot/alerts --jq '[.[] | select(.state=="open")] | length')
           if [ "$ALERTS" -gt 0 ]; then
             echo "Dependabot alerts found: $ALERTS"
             exit 1
@@ -22,4 +21,4 @@ jobs:
             echo "No open Dependabot alerts."
           fi
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.DEPENDABOT_TOKEN }}
