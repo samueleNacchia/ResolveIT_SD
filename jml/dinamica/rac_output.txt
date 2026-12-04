@@ -1,0 +1,11 @@
+=== AVVIO VERIFICA DINAMICA RAC SUI SERVICE ===
+
+[1/3] Test RAC: CategoriaImpl...
+  -> CategoriaImpl OK
+
+[2/3] Test RAC: AccountImpl...
+  -> AccountImpl OK
+
+[3/3] Test RAC: TicketImpl...
+  -> TicketImpl OK
+=== TUTTI I CONTROLLI RAC COMPLETATI CON SUCCESSO ===

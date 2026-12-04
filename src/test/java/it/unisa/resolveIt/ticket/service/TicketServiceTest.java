@@ -79,7 +79,46 @@ class TicketServiceTest {
         verify(ticketRepository).save(any(Ticket.class));
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {"dto", "autore"})
+    void addTicket_DtoOAutoreNull(String inputNull) {
+        assertThrows(RuntimeException.class, () -> {
+            if ("dto".equals(inputNull)) {
+                ticketService.addTicket(null, new Cliente());
+            } else {
+                ticketService.addTicket(new TicketDTO(), null);
+            }
+        });
+        verifyNoInteractions(categoriaRepository, ticketRepository);
+    }
 
+    @Test
+    void addTicket_CategoriaInesistente() {
+        TicketDTO dto = new TicketDTO();
+        dto.setIdCategoria(1L);
+        when(categoriaRepository.findById(1L)).thenReturn(Optional.empty());
+
+        assertThrows(RuntimeException.class, () -> ticketService.addTicket(dto, new Cliente()));
+        verify(ticketRepository, never()).save(any());
+    }
+
+    @Test
+    void addTicket_AllegatoVuoto_Successo() throws IOException {
+        TicketDTO dto = new TicketDTO();
+        dto.setIdCategoria(1L);
+        dto.setTitolo("Titolo valido");
+        dto.setDescrizione("Descrizione valida");
+        dto.setFileAllegato(new MockMultipartFile("file", "vuoto.pdf", "application/pdf", new byte[0]));
+        Categoria categoria = new Categoria("Supporto", true);
+        when(categoriaRepository.findById(1L)).thenReturn(Optional.of(categoria));
+
+        ticketService.addTicket(dto, new Cliente());
+
+        ArgumentCaptor<Ticket> savedTicket = ArgumentCaptor.forClass(Ticket.class);
+        verify(ticketRepository).save(savedTicket.capture());
+        assertTrue(savedTicket.getValue().getAllegato() == null
+                && savedTicket.getValue().getNomeFile() == null);
+    }
 
     @ParameterizedTest
     @ValueSource(strings = {"virus.exe", "documento.pdf", "immagine.jpg.exe"})
@@ -557,6 +596,10 @@ class TicketServiceTest {
 
     @Test
     void getTicketDisponibili_Successo() {
+        Ticket ticket = new Ticket();
+        ticket.setCategoria(new Categoria("Supporto", true));
+        when(ticketRepository.findByStato(Stato.APERTO)).thenReturn(List.of(ticket));
+
         ticketService.getTicketDisponibili();
         verify(ticketRepository).findByStato(Stato.APERTO);
     }
@@ -610,6 +653,13 @@ class TicketServiceTest {
         verify(ticketRepository, times(1)).findById(idTicket);
     }
 
+    @Test
+    void getTicketById_TicketInesistente() {
+        when(ticketRepository.findById(99L)).thenReturn(Optional.empty());
+
+        assertThrows(RuntimeException.class, () -> ticketService.getTicketById(99L));
+    }
+
 
     @Test
     public void testGetTicketUtenteFiltrati_Successo() {
@@ -639,5 +689,35 @@ class TicketServiceTest {
         assertEquals("Ticket 2", result.get(1).getTitolo());
 
         verify(ticketRepository).findByClienteAndOptionalStato(mockCliente, stato, ordine);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"delete", "assign", "resolve", "release", "getById"})
+    void operazioniTicket_IdNull(String operazione) {
+        assertThrows(RuntimeException.class, () -> {
+            switch (operazione) {
+                case "delete" -> ticketService.deleteTicket(null);
+                case "assign" -> ticketService.assignTicket(null, new Operatore());
+                case "resolve" -> ticketService.resolveTicket(null);
+                case "release" -> ticketService.releaseTicket(null);
+                case "getById" -> ticketService.getTicketById(null);
+                default -> throw new IllegalArgumentException(operazione);
+            }
+        });
+        verifyNoInteractions(ticketRepository);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"cliente", "operatore", "filtri"})
+    void metodiDiRicerca_RiferimentoNull(String ricerca) {
+        assertThrows(RuntimeException.class, () -> {
+            switch (ricerca) {
+                case "cliente" -> ticketService.getTicketUtente(null);
+                case "operatore" -> ticketService.getTicketInCarico(null);
+                case "filtri" -> ticketService.getTicketUtenteFiltrati(null, null, null);
+                default -> throw new IllegalArgumentException(ricerca);
+            }
+        });
+        verifyNoInteractions(ticketRepository);
     }
 }

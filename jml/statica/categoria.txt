@@ -1,0 +1,34 @@
+Proving methods in it.unisa.resolveIt.categoria.service.CategoriaService
+Skipping proof of it.unisa.resolveIt.categoria.service.CategoriaService.addCategoria(it.unisa.resolveIt.model.entity.@Nullable Categoria) (because the method has no body)
+Skipping proof of it.unisa.resolveIt.categoria.service.CategoriaService.disableCategoria(long) (because the method has no body)
+Skipping proof of it.unisa.resolveIt.categoria.service.CategoriaService.enableCategoria(long) (because the method has no body)
+Skipping proof of it.unisa.resolveIt.categoria.service.CategoriaService.updateCategoria(it.unisa.resolveIt.model.entity.@Nullable Categoria) (because the method has no body)
+Completed proving methods in it.unisa.resolveIt.categoria.service.CategoriaService [0,02 secs]
+Proving methods in it.unisa.resolveIt.categoria.service.CategoriaImpl
+Starting proof of it.unisa.resolveIt.categoria.service.CategoriaImpl.CategoriaImpl() with prover z3-5.1.0
+Method assertions are validated [0,33 secs]
+Completed proof of it.unisa.resolveIt.categoria.service.CategoriaImpl.CategoriaImpl() with prover z3-5.1.0 - no warnings [0,65 secs]
+Starting proof of it.unisa.resolveIt.categoria.service.CategoriaImpl.addCategoria(it.unisa.resolveIt.model.entity.Categoria) with prover z3-5.1.0
+Method assertions are validated [1,43 secs]
+Completed proof of it.unisa.resolveIt.categoria.service.CategoriaImpl.addCategoria(it.unisa.resolveIt.model.entity.Categoria) with prover z3-5.1.0 - no warnings [1,96 secs]
+Starting proof of it.unisa.resolveIt.categoria.service.CategoriaImpl.disableCategoria(long) with prover z3-5.1.0
+Method assertions are validated [1,75 secs]
+Completed proof of it.unisa.resolveIt.categoria.service.CategoriaImpl.disableCategoria(long) with prover z3-5.1.0 - no warnings [2,11 secs]
+Starting proof of it.unisa.resolveIt.categoria.service.CategoriaImpl.enableCategoria(long) with prover z3-5.1.0
+Method assertions are validated [1,25 secs]
+Completed proof of it.unisa.resolveIt.categoria.service.CategoriaImpl.enableCategoria(long) with prover z3-5.1.0 - no warnings [1,56 secs]
+Starting proof of it.unisa.resolveIt.categoria.service.CategoriaImpl.updateCategoria(it.unisa.resolveIt.model.entity.Categoria) with prover z3-5.1.0
+Method assertions are validated [1,86 secs]
+Completed proof of it.unisa.resolveIt.categoria.service.CategoriaImpl.updateCategoria(it.unisa.resolveIt.model.entity.Categoria) with prover z3-5.1.0 - no warnings [2,31 secs]
+Completed proving methods in it.unisa.resolveIt.categoria.service.CategoriaImpl [8,59 secs]
+Summary:
+  Valid:        5
+  Invalid:      0
+  Infeasible:   0
+  Timeout:      0
+  Error:        0
+  Skipped:      4
+ TOTAL METHODS: 9
+ Classes:       1 proved of 2
+ DURATION:         10,7 secs
+
