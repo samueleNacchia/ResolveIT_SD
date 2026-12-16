@@ -1,3 +1,5 @@
+if not exist "libs" mkdir "libs"
+
 curl.exe -L "https://github.com/AntonioTrovato/AMBER/raw/refs/heads/main/jmh-core-1.37-all.jar" -o "libs/jmh-core-1.37-all.jar"
 
 echo Download Done
