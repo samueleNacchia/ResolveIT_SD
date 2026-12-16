@@ -26,6 +26,8 @@ Automated GitHub Actions workflows keep the code tested and packaged:
 - [Test Coverage Analysis](/Deliverable/SD/coverage.md)
 - [Mutation Testing Report](/Deliverable/SD/mutation.md)
 - [Microbenchmarking Report](/Deliverable/SD/benchmarking.md)
+- [JML & OpenJML Verification Report]/Deliverable/SD/(verification.md)
+- [Security Strategy & Policy](/Deliverable/SD/security.md)
 
 ## Deploy locally with Docker Compose
 
