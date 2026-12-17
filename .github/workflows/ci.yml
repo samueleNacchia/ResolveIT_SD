@@ -80,7 +80,7 @@ jobs:
         with:
           name: resolveit-${{ github.sha }}
           path: |
-            target/*.jar
+            target/*app.jar
             target/surefire-reports/
           if-no-files-found: error
           retention-days: 7

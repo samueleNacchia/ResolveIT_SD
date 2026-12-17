@@ -6,7 +6,8 @@ if errorlevel 1 (
 )
 echo Compilation Done
 echo A running Amber model is needed at port 5001
-java -jar target/resolveit-0.0.1-SNAPSHOT-benchmarks.jar -hmodel "rocket" -v EXTRA
+java -jar target/resolveit-0.0.1-SNAPSHOT-benchmarks.jar
+
 if errorlevel 1 (
     echo Benchmark Error.
     pause

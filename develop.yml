@@ -1,8 +1,8 @@
-name: resolveit-deploy
+name: resolveit-develop
 services:
   db:
     image: mysql:9.7
-    container_name: resolveit-database-deploy
+    container_name: resolveit-develop-database
     restart: unless-stopped
     environment:
       MYSQL_DATABASE: ${MYSQL_DATABASE}
@@ -12,9 +12,9 @@ services:
     ports:
       - ${DB_PORT}:3306
     networks:
-      - resolveit_network-deploy
+      - isolated-network
     volumes:
-      - resolveit_deploy_mysql_data:/var/lib/mysql
+      - mysql_data:/var/lib/mysql
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}"]
       interval: 10s
@@ -23,8 +23,10 @@ services:
       start_period: 20s
 
   web:
-    image: samuelee05/resolveit_sd:latest
-    container_name: resolveit-server-deploy
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: resolveit-develop-server
     restart: unless-stopped
     ports:
       - ${APP_PORT}:8080
@@ -38,12 +40,12 @@ services:
       db:
         condition: service_healthy
     networks:
-      - resolveit_network-deploy
+      - isolated-network
 
 networks:
-  resolveit_network-deploy:
-    name: resolveit_bridge-deploy
+  isolated-network:
+    name: resolveit-develop-isolated-network
     driver: bridge
 
 volumes:
-  resolveit_deploy_mysql_data:
+  mysql_data:

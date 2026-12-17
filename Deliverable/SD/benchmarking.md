@@ -31,6 +31,11 @@ To eliminate database and Spring context overhead while accurately measuring pur
 * **Dynamic Warm-up (`AMBER`)**: Controlled via `@DynamicHalt(model = "rocket")` connected to the containerized JPT service (`localhost:5001`). Instead of relying on a fixed static warm-up, the `rocket` time-series classifier monitors iteration times in real time and halts warm-up automatically once steady-state JIT compilation is detected.
 * **Measurement Phase**: `100` measurement iterations per fork (`200` total samples per method), with `1 s` duration per iteration (`@Measurement(time = 1, timeUnit = TimeUnit.SECONDS)`).
 
+The benchmarks at `src\main\java\it.unisa.resolveit\benchmarks\` have been generated using JU2JMH (using the core component tests of the application).
+Before running the benckmarks with jmh and amber, by using the script `jmh-amber-setup.bat`, the jmh-extended dependency can be downloaded in libs/ folder and installed.
+To compile and run the benchmark, the script `jmh-amber-run.bat` has been used.
+A local Amber model running at 5001 port is required to run the benchmarks.
+
 Raw JSON outputs and console execution logs are archived in `benchmark-results/` (`results_rocket.json` and `log_rocket.txt`).
 
 ---
