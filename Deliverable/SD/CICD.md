@@ -107,7 +107,7 @@ uses: actions/upload-artifact@v7
 with:
   name: resolveit-${{ github.sha }}
   path: |
-    target/*.jar
+    target/*app.jar
     target/surefire-reports/
   retention-days: 7
 ```

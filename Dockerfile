@@ -5,7 +5,7 @@ FROM eclipse-temurin:25-jre-resolute
 WORKDIR /app
 
 # 3. Use COPY instead of ADD to prevent unintended archive extraction
-COPY target/*.jar app.jar
+COPY target/*app.jar app.jar
 
 # 4. Least-Privilege Execution: Run as non-root user for container security
 RUN useradd -m appuser && chown -R appuser:appuser /app

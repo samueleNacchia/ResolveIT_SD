@@ -4,7 +4,7 @@ Mutation testing measures how effectively the existing tests detect *plausible b
 
 ## 1. Mutation Testing Configuration Parameters
 
-The configuration lives in `pom.xml` (`org.pitest:pitest-maven`, version `1.30.2`).
+The configuration lives in `pom.xml` (`org.pitest:pitest-maven`, version `1.31.0`).
 
 * **Target Scope:**
   * `targetClasses`: `it.unisa.resolveIt.*`
