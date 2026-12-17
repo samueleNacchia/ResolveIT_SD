@@ -32,12 +32,6 @@ jobs:
           key: ${{ runner.os }}-resolveit-${{ hashFiles('**/pom.xml') }} #Use the cache if exists
           restore-keys: ${{ runner.os }}-resolveit- #otherwise updates it if a previes version exists
 
-      - name: Initialize CodeQL
-        uses: github/codeql-action/init@v4
-        with:
-          languages: java
-          queries: security-and-quality
-
       # For testing and build, an embedded H2 database and an embedded Tomcat server (by Spring Boot) are used
       - name: Run Integration Tests #La VM viene azzerata alla fine della workflow da GitHub, mvn clean non serve
         run: mvn verify --file pom.xml # recompiles and tests everything
@@ -69,11 +63,42 @@ jobs:
           name: codecov-umbrella
           fail_ci_if_error: false
 
+      # Security Checks
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: java
+          queries: security-extended
+
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4
         with:
           category: "/language:java"
 
+      - name: GitGuardian Secret Scanning
+        uses: GitGuardian/ggshield/action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITGUARDIAN_API_KEY: ${{ secrets.GITGUARDIAN_API_KEY }}
+
+      - name: Snyk Vulnerability Scan
+        uses: snyk/actions/maven@v1
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        with:
+          args: --severity-threshold=high
+
+      - name: SonarQube Scan
+        uses: SonarSource/sonarqube-scan-action@v9
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: https://sonarcloud.io
+        with:
+          args: >
+            -Dsonar.projectKey=${{ secrets.SONAR_PROJECT_KEY }}
+            -Dsonar.organization=${{ secrets.SONAR_ORGANIZATION_KEY }}
+
+      # Jar upload
       - name: Upload JAR artifact
         uses: actions/upload-artifact@v7
         if: success()
