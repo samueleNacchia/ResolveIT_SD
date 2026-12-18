@@ -1,4 +1,4 @@
-call .\mvnw.cmd clean package -DskipTests
+call .\mvnw.cmd clean package -Pjmh -DskipTests
 if errorlevel 1 (
     echo Compilation Error.
     pause
