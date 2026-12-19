@@ -144,6 +144,9 @@ jobs:
       - name: Resolve Maven dependencies
         run: mvn dependency:resolve
 
+      - name: Disable Maven wrapper
+        run: mv mvnw mvnw.disabled
+
       - name: Install Snyk CLI
         uses: snyk/actions/setup@master
         env:
