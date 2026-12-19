@@ -4,6 +4,8 @@ secret:
     - "**/DatabasePopulator.java"
     - "**/src/test/**"
     - "**/src/jmh/**"
+    - "jmh/**"
+    - "jml/**"
     - "**/*.pdf"
     - "**/*.ico"
     - "**/*.png"
