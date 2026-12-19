@@ -119,8 +119,6 @@ jobs:
 
       - name: GitGuardian Secret Scanning
         uses: GitGuardian/ggshield-action@v1
-        with:
-          args: --config-path .gitguardian.yaml
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITGUARDIAN_API_KEY: ${{ secrets.GITGUARDIAN_API_KEY }}
@@ -143,10 +141,15 @@ jobs:
           path: ~/.m2/repository #Creates a cache if empty or not found
           key: ${{ runner.os }}-resolveit-${{ hashFiles('**/pom.xml') }} #Use the cache if exists
           restore-keys: ${{ runner.os }}-resolveit- #otherwise updates it if a previes version exists
+      
+      - name: Resolve Maven dependencies
+        run: mvn dependency:resolve
         
       - name: Install Snyk CLI
-        run: npm install --global snyk
-        
+        run: |
+          npm install --global snyk
+          npm config set allow-scripts=snyk --location=user
+
       - name: Monitor dependencies
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
