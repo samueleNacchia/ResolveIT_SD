@@ -143,11 +143,14 @@ jobs:
 
       - name: Install Snyk CLI
         uses: snyk/actions/setup@master
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
 
       - name: Run Snyk Open Source scan
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
         run: snyk test --file=pom.xml --severity-threshold=high -d
+        
       - name: Monitor dependencies
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
