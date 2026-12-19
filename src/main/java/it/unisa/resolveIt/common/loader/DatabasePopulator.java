@@ -12,7 +12,9 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.context.annotation.Profile;
 
+@Profile("Develop")
 @Component //dice a Spring di caricare questa classe
 public class DatabasePopulator implements CommandLineRunner {
 

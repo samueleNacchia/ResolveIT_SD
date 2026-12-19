@@ -19,7 +19,10 @@ public class Cliente implements UserDetails {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    //@ spec_public nullable
     private Long id;
+
+    //@ public invariant id == null || id >= 0;
 
     @NotBlank
     @Pattern(regexp = "^[a-zA-Z\\sàèìòùÀÈÌÒ’]{2,30}$")
