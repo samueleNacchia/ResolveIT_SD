@@ -1,9 +1,6 @@
 version: 2
 secret:
   ignored_paths:
-    - "**/test/**"
-    - "**/jmh/**"
-    - "**/jml/**"
     - "**/*.pdf"
     - "**/*.ico"
     - "**/*.png"

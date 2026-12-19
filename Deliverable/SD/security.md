@@ -1,13 +1,13 @@
-# ResolveIt — Security Strategy & Policy
+# ResolveIt — Dependabot & CodeQl
 
-This document summarizes the security tools, CI/CD integration, and vulnerability management policies implemented for **ResolveIt**.
+This document summarizes the GitHub provided security tools, their CI/CD integration, and vulnerability management policies implemented for **ResolveIt**  their.
 
 ---
 
 ## 1. Code Scanning Configuration
 
 Static Application Security Testing is handled via **GitHub CodeQL** for Java/Kotlin (`java-kotlin`, JDK 25 / Maven) using the `security-extended` query suite:
-- **CI Integration (`.github/workflows/ci.yml`):** Runs on every `push` and `pull_request` to `main` to catch vulnerabilities before merge.
+- **CI Integration (`.github/workflows/ci.yml`):** Runs on every `push` and `pull_request` to `main` to catch vulnerabilities before merge, in a parallel separated job.
 - **Scheduled Analysis (`.github/workflows/codeql-analysis.yml`):** Runs automatically every Monday night (plus manual dispatch) to detect newly added vulnerability patterns even when the codebase is unchanged.
 
 ---
