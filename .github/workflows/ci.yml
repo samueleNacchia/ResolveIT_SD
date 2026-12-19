@@ -116,9 +116,13 @@ jobs:
       # Init (only code static anaysis)
       - name: Checkout code
         uses: actions/checkout@v7 #Loads the repository code into the VM
+        with:
+          fetch-depth: 0
 
       - name: GitGuardian Secret Scanning
         uses: GitGuardian/ggshield-action@v1
+        with:
+          args: -v
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITGUARDIAN_API_KEY: ${{ secrets.GITGUARDIAN_API_KEY }}
@@ -144,11 +148,12 @@ jobs:
       
       - name: Resolve Maven dependencies
         run: mvn dependency:resolve
-        
+          
+      - name: Allow scripts Snyk CLI
+        run: npm config set allow-scripts=snyk --location=user
+
       - name: Install Snyk CLI
-        run: |
-          npm install --global snyk
-          npm config set allow-scripts=snyk --location=user
+        run: npm install --global snyk
 
       - name: Monitor dependencies
         env:
