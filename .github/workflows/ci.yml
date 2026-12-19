@@ -152,17 +152,17 @@ jobs:
       - name: Run Snyk Open Source scan
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-        run: snyk test --file=pom.xml --org=${{ secrets.SNYK_ORG_ID }} --severity-threshold=high -d
+        run: snyk test --file=pom.xml --org=${{ secrets.SNYK_ORG }} --severity-threshold=high -d
         
       - name: Monitor dependencies
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-        run: snyk monitor --file=pom.xml --org=${{ secrets.SNYK_ORG_ID }} -d
+        run: snyk monitor --file=pom.xml --org=${{ secrets.SNYK_ORG }} -d
         
       - name: Run Snyk Code scan
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-        run: snyk code test --org=${{ secrets.SNYK_ORG_ID }} --severity-threshold=high -d
+        run: snyk code test --org=${{ secrets.SNYK_ORG }} --severity-threshold=high -d
 
   sonar:
     continue-on-error: true
