@@ -6,7 +6,7 @@ This document summarizes the security tools, CI/CD integration, and vulnerabilit
 
 ## 1. Code Scanning Configuration
 
-Static Application Security Testing is handled via **GitHub CodeQL** for Java (JDK 25 / Maven) using the `security-and-quality` query suite:
+Static Application Security Testing is handled via **GitHub CodeQL** for Java/Kotlin (`java-kotlin`, JDK 25 / Maven) using the `security-extended` query suite:
 - **CI Integration (`.github/workflows/ci.yml`):** Runs on every `push` and `pull_request` to `main` to catch vulnerabilities before merge.
 - **Scheduled Analysis (`.github/workflows/codeql-analysis.yml`):** Runs automatically every Monday night (plus manual dispatch) to detect newly added vulnerability patterns even when the codebase is unchanged.
 
@@ -37,7 +37,7 @@ Security responsibilities are split to preserve the **Principle of Least Privile
 
 ## 5. Security Policy
 
-- **Prioritization:** `Critical` and `High` vulnerabilities are remediated within 24–48 hours; `Medium` and `Low` issues are addressed in regular development cycles.
+- **Prioritization:** `Critical` vulnerabilities are remediated within 24 hours; `High` vulnerabilities within 48 hours; `Medium` and `Low` issues are addressed in regular development cycles.
 - **Dependabot PRs:** Every dependency PR triggers the full CI and CodeQL pipeline and is merged once checks pass.
 - **Secrets Management:** Sensitive values and scoped tokens (such as `DEPENDABOT_TOKEN`) are stored exclusively in GitHub Encrypted Secrets. Any leaked secret is immediately revoked and rotated.
 
@@ -51,4 +51,4 @@ Security responsibilities are split to preserve the **Principle of Least Privile
 | **Secret Scanning** | — | — | — | — | **0** |
 | **Dependabot Alerts** | 0 | 0 | 0 | 0 | **0** |
 
-- **Target Remediation Time:** Within 24 hours for dependency updates and critical security alerts.
+- **Target Remediation Time:** Within 24 hours for `Critical` alerts and dependency updates; within 48 hours for `High` alerts.

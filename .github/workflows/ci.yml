@@ -32,6 +32,12 @@ jobs:
           key: ${{ runner.os }}-resolveit-${{ hashFiles('**/pom.xml') }} #Use the cache if exists
           restore-keys: ${{ runner.os }}-resolveit- #otherwise updates it if a previes version exists
 
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: java-kotlin
+          queries: security-extended
+
       # For testing and build, an embedded H2 database and an embedded Tomcat server (by Spring Boot) are used
       - name: Run Integration Tests #La VM viene azzerata alla fine della workflow da GitHub, mvn clean non serve
         run: mvn verify --file pom.xml # recompiles and tests everything
@@ -64,13 +70,8 @@ jobs:
           fail_ci_if_error: false
 
       # Security Checks
-      - name: Initialize CodeQL
-        uses: github/codeql-action/init@v4
-        with:
-          languages: java
-          queries: security-extended
-
       - name: Perform CodeQL Analysis
+        if: success() || failure()
         uses: github/codeql-action/analyze@v4
         with:
           category: "/language:java"
