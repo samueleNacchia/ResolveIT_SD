@@ -111,7 +111,7 @@ jobs:
 
   gitguardian:
     needs: ci
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-26.04
     steps:
       # Init (only code static anaysis)
       - name: Checkout code
