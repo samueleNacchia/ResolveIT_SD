@@ -1,12 +1,9 @@
 version: 2
 secret:
   ignored_paths:
-    - "**/DatabasePopulator.java"
     - "**/test/**"
     - "**/jmh/**"
     - "**/jml/**"
-    - "jmh/**"
-    - "jml/**"
     - "**/*.pdf"
     - "**/*.ico"
     - "**/*.png"
