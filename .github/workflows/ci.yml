@@ -19,6 +19,12 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7 #Loads the repository code into the VM
 
+      - name: GitGuardian Secret Scanning
+        uses: GitGuardian/ggshield-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITGUARDIAN_API_KEY: ${{ secrets.GITGUARDIAN_API_KEY }}
+
       - name: Set up JDK 25
         uses: actions/setup-java@v6 #Loads the local JDK, otherwise downloads it
         with: #Exactly the same as the default active jdk of the ubuntu-26.04 image
@@ -75,12 +81,6 @@ jobs:
         uses: github/codeql-action/analyze@v4
         with:
           category: "/language:java"
-
-      - name: GitGuardian Secret Scanning
-        uses: GitGuardian/ggshield-action@v1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITGUARDIAN_API_KEY: ${{ secrets.GITGUARDIAN_API_KEY }}
 
       - name: Snyk Vulnerability Scan
         uses: snyk/actions/maven@v1
