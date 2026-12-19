@@ -39,6 +39,11 @@ One noteworthy case concerns the default administrator profile credentials:
 
 Therefore, the detected secrets are primarily related to testing and initial system configuration rather than active production credentials.
 
+An example of dummy test secret found is the one at /jml/dinamica/TestRacService.java :
+- Secret SHA: 3c0a69ac3dc4a5bffd94288a77a13324811f85e35334fbd4c5addbfeda7c4f9f
+- - 199 | updateDto.setPassword("Nu*******1!"); 
+- - 200 | updateDto.setConfermaPassword("Nu*******1!"); 
+
 ### 2.2. Dependency Vulnerabilities — Snyk
 
 Before starting the analysis, the first remediation step was updating the main direct Spring Boot dependency to the latest stable version (**4.2.1**).
