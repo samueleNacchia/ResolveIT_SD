@@ -22,6 +22,8 @@ jobs:
       - name: GitGuardian Secret Scanning
         continue-on-error: true
         uses: GitGuardian/ggshield-action@v1
+        with:
+          args: --config-path .gitguardian.yaml
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITGUARDIAN_API_KEY: ${{ secrets.GITGUARDIAN_API_KEY }}
