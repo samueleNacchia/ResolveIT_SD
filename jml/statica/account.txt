@@ -1,0 +1,34 @@
+Proving methods in it.unisa.resolveIt.account.service.AccountService
+Skipping proof of it.unisa.resolveIt.account.service.AccountService.getUserByEmail(@Nullable String) (because the method has no body)
+Skipping proof of it.unisa.resolveIt.account.service.AccountService.modifyUser(it.unisa.resolveIt.account.dto.@Nullable MyProfileDTO) (because the method has no body)
+Skipping proof of it.unisa.resolveIt.account.service.AccountService.removeAccountCliente(long) (because the method has no body)
+Skipping proof of it.unisa.resolveIt.account.service.AccountService.removeAccountOperatore(long) (because the method has no body)
+Completed proving methods in it.unisa.resolveIt.account.service.AccountService [0,02 secs]
+Proving methods in it.unisa.resolveIt.account.service.AccountImpl
+Starting proof of it.unisa.resolveIt.account.service.AccountImpl.AccountImpl() with prover z3-5.1.0
+Method assertions are validated [0,36 secs]
+Completed proof of it.unisa.resolveIt.account.service.AccountImpl.AccountImpl() with prover z3-5.1.0 - no warnings [0,71 secs]
+Starting proof of it.unisa.resolveIt.account.service.AccountImpl.getUserByEmail(String) with prover z3-5.1.0
+Method assertions are validated [2,66 secs]
+Completed proof of it.unisa.resolveIt.account.service.AccountImpl.getUserByEmail(String) with prover z3-5.1.0 - no warnings [3,60 secs]
+Starting proof of it.unisa.resolveIt.account.service.AccountImpl.modifyUser(it.unisa.resolveIt.account.dto.MyProfileDTO) with prover z3-5.1.0
+Method assertions are validated [3,64 secs]
+Completed proof of it.unisa.resolveIt.account.service.AccountImpl.modifyUser(it.unisa.resolveIt.account.dto.MyProfileDTO) with prover z3-5.1.0 - no warnings [4,86 secs]
+Starting proof of it.unisa.resolveIt.account.service.AccountImpl.removeAccountCliente(long) with prover z3-5.1.0
+Method assertions are validated [2,30 secs]
+Completed proof of it.unisa.resolveIt.account.service.AccountImpl.removeAccountCliente(long) with prover z3-5.1.0 - no warnings [2,59 secs]
+Starting proof of it.unisa.resolveIt.account.service.AccountImpl.removeAccountOperatore(long) with prover z3-5.1.0
+Method assertions are validated [2,26 secs]
+Completed proof of it.unisa.resolveIt.account.service.AccountImpl.removeAccountOperatore(long) with prover z3-5.1.0 - no warnings [2,54 secs]
+Completed proving methods in it.unisa.resolveIt.account.service.AccountImpl [14,30 secs]
+Summary:
+  Valid:        5
+  Invalid:      0
+  Infeasible:   0
+  Timeout:      0
+  Error:        0
+  Skipped:      4
+ TOTAL METHODS: 9
+ Classes:       1 proved of 2
+ DURATION:         17,2 secs
+

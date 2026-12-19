@@ -4,9 +4,9 @@ A Spring Boot application that resolves and manages requests/tickets, built with
 
 ## Tech stack
 
-- **Framework:** Spring Boot `4.1.2` (Web MVC + Thymeleaf, Spring Data JPA, Spring Security, Actuator)
+- **Framework:** Spring Boot `4.2.0` (Web MVC + Thymeleaf, Spring Data JPA, Spring Security, Actuator)
 - **Language / JDK:** Java 25 (Temurin)
-- **Databases:** MySQL `9.7` in production (`docker-compose-deploy.yml`) · embedded H2 for CI tests
+- **Databases:** MySQL `9.7` in production (`deploy.yml`) · embedded H2 for CI tests
 - **Build tool:** Maven (`pom.xml`) with JaCoCo coverage and PiTest mutation testing configured
 - **Containerization:** Dockerfile + Docker Compose, multi-platform image pushed to Docker Hub
 
@@ -25,6 +25,9 @@ Automated GitHub Actions workflows keep the code tested and packaged:
 - [Containerization & Docker](/Deliverable/SD/Docker.md)
 - [Test Coverage Analysis](/Deliverable/SD/coverage.md)
 - [Mutation Testing Report](/Deliverable/SD/mutation.md)
+- [JML & OpenJML Verification Report](/Deliverable/SD/verification.md)
+- [Microbenchmarking Report](/Deliverable/SD/benchmarking.md)
+- [Security Strategy & Policy](/Deliverable/SD/security.md)
 
 ## Deploy locally with Docker Compose
 
@@ -34,7 +37,7 @@ Automated GitHub Actions workflows keep the code tested and packaged:
 #    MYSQL_USER=appuser         MYSQL_PASSWORD=secret
 #    DB_PORT=3306               APP_PORT=8080
 
-docker compose -f docker-compose.deploy.yml up -d          # downloads the image, then start db + web in the background
+docker compose -f deploy.yml up -d          # downloads the image, then start db + web in the background
 docker compose logs -f web    # follow application logs
 ```
 

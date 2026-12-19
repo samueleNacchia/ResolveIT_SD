@@ -13,7 +13,7 @@ Key design and security choices in the `Dockerfile`:
 ```dockerfile
 FROM eclipse-temurin:25-jre-resolute
 WORKDIR /app
-COPY target/*.jar app.jar
+COPY target/*app.jar app.jar
 RUN useradd -m appuser && chown -R appuser:appuser /app
 USER appuser
 EXPOSE 8080
@@ -22,7 +22,7 @@ CMD ["java", "-jar", "app.jar"]
 
 ---
 
-## 2. Multi-Container Orchestration (`../../docker-compose-develop.yml`)
+## 2. Multi-Container Orchestration (`../../develop.yml`)
 
 To decouple the application logic from persistent storage, the stack is orchestrated via Docker Compose with two services: `web` (the Spring Boot application) and `db` (pinned to `mysql:9.7`).
 
@@ -38,8 +38,8 @@ name: resolveit-develop
 services:
   db:
     image: mysql:9.7
-    container_name: resolveit-database-develop
-    restart: on-failure
+    container_name: resolveit-develop-database
+    restart: unless-stopped
     environment:
       MYSQL_DATABASE: ${MYSQL_DATABASE}
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
@@ -48,7 +48,7 @@ services:
     ports:
       - ${DB_PORT}:3306
     networks:
-      - resolveit_network
+      - isolated-network
     volumes:
       - mysql_data:/var/lib/mysql
     healthcheck:
@@ -62,8 +62,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: resolveit-server-develop
-    restart: on-failure
+    container_name: resolveit-develop-server
+    restart: unless-stopped
     ports:
       - ${APP_PORT}:8080
     environment:
@@ -76,11 +76,11 @@ services:
       db:
         condition: service_healthy
     networks:
-      - resolveit_network
+      - isolated-network
 
 networks:
-  resolveit_network:
-    name: resolveit_bridge
+  isolated-network:
+    name: resolveit-develop-isolated-network
     driver: bridge
 
 volumes:
@@ -98,8 +98,8 @@ volumes:
 #   DB_PORT=3306
 #   APP_PORT=8080
 
-docker compose -f docker-compose.deploy.yml up -d     # option 1: downloads the image, then start db + web in the background
-docker compose -f docker-compose.develop.yml up -d    # option 2: builds the image locally, then start db + web in the background
+docker compose -f deploy.yml up -d     # option 1: downloads the image, then start db + web in the background
+docker compose -f develop.yml up -d    # option 2: builds the image locally, then start db + web in the background
 docker compose logs -f web  # follow application logs
 ```
 

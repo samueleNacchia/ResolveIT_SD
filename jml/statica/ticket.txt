@@ -1,0 +1,49 @@
+Proving methods in it.unisa.resolveIt.ticket.service.TicketService
+Skipping proof of it.unisa.resolveIt.ticket.service.TicketService.addTicket(it.unisa.resolveIt.ticket.dto.@Nullable TicketDTO,it.unisa.resolveIt.model.entity.@Nullable Cliente) (because the method has no body)
+Skipping proof of it.unisa.resolveIt.ticket.service.TicketService.assignTicket(@Nullable Long,it.unisa.resolveIt.model.entity.@Nullable Operatore) (because the method has no body)
+Skipping proof of it.unisa.resolveIt.ticket.service.TicketService.deleteTicket(@Nullable Long) (because the method has no body)
+Skipping proof of it.unisa.resolveIt.ticket.service.TicketService.getTicketById(@Nullable Long) (because the method has no body)
+Skipping proof of it.unisa.resolveIt.ticket.service.TicketService.getTicketDisponibili() (because the method has no body)
+Skipping proof of it.unisa.resolveIt.ticket.service.TicketService.getTicketInCarico(it.unisa.resolveIt.model.entity.@Nullable Operatore) (because the method has no body)
+Skipping proof of it.unisa.resolveIt.ticket.service.TicketService.getTicketUtente(it.unisa.resolveIt.model.entity.@Nullable Cliente) (because the method has no body)
+Skipping proof of it.unisa.resolveIt.ticket.service.TicketService.getTicketUtenteFiltrati(it.unisa.resolveIt.model.entity.@Nullable Cliente,it.unisa.resolveIt.model.enums.@Nullable Stato,@Nullable String) (because the method has no body)
+Skipping proof of it.unisa.resolveIt.ticket.service.TicketService.releaseTicket(@Nullable Long) (because the method has no body)
+Skipping proof of it.unisa.resolveIt.ticket.service.TicketService.resolveTicket(@Nullable Long) (because the method has no body)
+Completed proving methods in it.unisa.resolveIt.ticket.service.TicketService [0,02 secs]
+Proving methods in it.unisa.resolveIt.ticket.service.TicketImpl
+Starting proof of it.unisa.resolveIt.ticket.service.TicketImpl.TicketImpl() with prover z3-5.1.0
+Method assertions are validated [0,42 secs]
+Completed proof of it.unisa.resolveIt.ticket.service.TicketImpl.TicketImpl() with prover z3-5.1.0 - no warnings [0,72 secs]
+Skipping proof of it.unisa.resolveIt.ticket.service.TicketImpl.addTicket(it.unisa.resolveIt.ticket.dto.TicketDTO,it.unisa.resolveIt.model.entity.Cliente) (excluded by skipesc)
+Starting proof of it.unisa.resolveIt.ticket.service.TicketImpl.assignTicket(Long,it.unisa.resolveIt.model.entity.Operatore) with prover z3-5.1.0
+Method assertions are validated [2,82 secs]
+Completed proof of it.unisa.resolveIt.ticket.service.TicketImpl.assignTicket(Long,it.unisa.resolveIt.model.entity.Operatore) with prover z3-5.1.0 - no warnings [3,65 secs]
+Starting proof of it.unisa.resolveIt.ticket.service.TicketImpl.convertToDTO(it.unisa.resolveIt.model.entity.Ticket) with prover z3-5.1.0
+Method assertions are validated [2,20 secs]
+Completed proof of it.unisa.resolveIt.ticket.service.TicketImpl.convertToDTO(it.unisa.resolveIt.model.entity.Ticket) with prover z3-5.1.0 - no warnings [2,73 secs]
+Starting proof of it.unisa.resolveIt.ticket.service.TicketImpl.deleteTicket(Long) with prover z3-5.1.0
+Method assertions are validated [2,12 secs]
+Completed proof of it.unisa.resolveIt.ticket.service.TicketImpl.deleteTicket(Long) with prover z3-5.1.0 - no warnings [2,49 secs]
+Starting proof of it.unisa.resolveIt.ticket.service.TicketImpl.getTicketById(Long) with prover z3-5.1.0
+Method assertions are validated [1,39 secs]
+Completed proof of it.unisa.resolveIt.ticket.service.TicketImpl.getTicketById(Long) with prover z3-5.1.0 - no warnings [1,56 secs]
+Skipping proof of it.unisa.resolveIt.ticket.service.TicketImpl.getTicketDisponibili() (excluded by skipesc)
+Skipping proof of it.unisa.resolveIt.ticket.service.TicketImpl.getTicketInCarico(it.unisa.resolveIt.model.entity.Operatore) (excluded by skipesc)
+Skipping proof of it.unisa.resolveIt.ticket.service.TicketImpl.getTicketUtente(it.unisa.resolveIt.model.entity.Cliente) (excluded by skipesc)
+Skipping proof of it.unisa.resolveIt.ticket.service.TicketImpl.getTicketUtenteFiltrati(it.unisa.resolveIt.model.entity.Cliente,it.unisa.resolveIt.model.enums.Stato,String) (excluded by skipesc)
+Skipping proof of it.unisa.resolveIt.ticket.service.TicketImpl.releaseTicket(Long) (excluded by skipesc)
+Starting proof of it.unisa.resolveIt.ticket.service.TicketImpl.resolveTicket(Long) with prover z3-5.1.0
+Method assertions are validated [2,33 secs]
+Completed proof of it.unisa.resolveIt.ticket.service.TicketImpl.resolveTicket(Long) with prover z3-5.1.0 - no warnings [2,60 secs]
+Completed proving methods in it.unisa.resolveIt.ticket.service.TicketImpl [13,76 secs]
+Summary:
+  Valid:        6
+  Invalid:      0
+  Infeasible:   0
+  Timeout:      0
+  Error:        0
+  Skipped:      16
+ TOTAL METHODS: 22
+ Classes:       0 proved of 2
+ DURATION:         16,0 secs
+
