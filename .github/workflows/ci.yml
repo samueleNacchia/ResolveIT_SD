@@ -147,15 +147,15 @@ jobs:
       - name: Run Snyk Open Source scan
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-        run: snyk test --file=pom.xml --severity-threshold=high
+        run: snyk test --file=pom.xml --severity-threshold=high -d
       - name: Monitor dependencies
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-        run: snyk monitor --file=pom.xml
+        run: snyk monitor --file=pom.xml -d
       - name: Run Snyk Code scan
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-        run: snyk code test --severity-threshold=high
+        run: snyk code test --severity-threshold=high -d
 
   sonar:
     runs-on: ubuntu-26.04
