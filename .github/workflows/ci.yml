@@ -33,7 +33,7 @@ jobs:
 
       # For testing and build, an embedded H2 database and an embedded Tomcat server (by Spring Boot) are used
       - name: Run Integration Tests #La VM viene azzerata alla fine della workflow da GitHub, mvn clean non serve
-        run: mvn verify --file pom.xml # recompiles and tests everything
+        run: mvn -U verify --file pom.xml # recompiles and tests everything
       
       - name: Generate JaCoCo report
         run: mvn jacoco:report
@@ -155,17 +155,17 @@ jobs:
       - name: Run Snyk Open Source scan
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-        run: snyk test --file=pom.xml --org=${{ secrets.SNYK_ORG }} --severity-threshold=high -d
+        run: snyk test --file=pom.xml --org=${{ secrets.SNYK_ORG }} --severity-threshold=high
         
       - name: Monitor dependencies
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-        run: snyk monitor --file=pom.xml --org=${{ secrets.SNYK_ORG }} -d
+        run: snyk monitor --file=pom.xml --org=${{ secrets.SNYK_ORG }}
         
       - name: Run Snyk Code scan
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-        run: snyk code test --org=${{ secrets.SNYK_ORG }} --severity-threshold=high -d
+        run: snyk code test --org=${{ secrets.SNYK_ORG }} --severity-threshold=high
 
   sonar:
     continue-on-error: true
