@@ -34,10 +34,9 @@ jobs:
       # For testing and build, an embedded H2 database and an embedded Tomcat server (by Spring Boot) are used
       - name: Run Integration Tests #La VM viene azzerata alla fine della workflow da GitHub, mvn clean non serve
         run: mvn verify --file pom.xml # recompiles and tests everything
-
+      
       - name: Generate JaCoCo report
         run: mvn jacoco:report
-
       #- name: Run PiTest mutation testing
       #  run: mvn org.pitest:pitest-maven:mutationCoverage
       #  continue-on-error: true
@@ -145,26 +144,22 @@ jobs:
           path: ~/.m2/repository #Creates a cache if empty or not found
           key: ${{ runner.os }}-resolveit-${{ hashFiles('**/pom.xml') }} #Use the cache if exists
           restore-keys: ${{ runner.os }}-resolveit- #otherwise updates it if a previes version exists
-      
       - name: Resolve Maven dependencies
         run: mvn dependency:resolve
           
       - name: Allow scripts Snyk CLI
         run: npm config set allow-scripts=snyk --location=user
-
       - name: Install Snyk CLI
         run: npm install --global snyk
-
-      - name: Monitor dependencies
-        env:
-          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-        run: snyk monitor --all-projects
 
       - name: Run Snyk Open Source scan
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
         run: snyk test --all-projects --severity-threshold=high
-        
+      - name: Monitor dependencies
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        run: snyk monitor --all-projects
       - name: Run Snyk Code scan
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
