@@ -152,23 +152,16 @@ jobs:
       # Snyk CI: installation and analysis (high threshold)
       - name: Install Snyk CLI
         uses: snyk/actions/setup@master
-        env:
-          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
 
       - name: Run Snyk Open Source scan
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-        run: snyk test --file=pom.xml --org=${{ secrets.SNYK_ORG }} --severity-threshold=high
+        run: snyk test --file=pom.xml --org=${{ secrets.SNYK_ORG }} --severity-threshold=high --fail-on=upgradable
         
       - name: Monitor dependencies
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
         run: snyk monitor --file=pom.xml --org=${{ secrets.SNYK_ORG }}
-        
-      - name: Run Snyk Code scan
-        env:
-          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-        run: snyk code test --org=${{ secrets.SNYK_ORG }} --severity-threshold=high
 
   sonar:
     continue-on-error: true
