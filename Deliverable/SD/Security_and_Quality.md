@@ -150,7 +150,9 @@ The only unresolved issue is the low-severity vulnerability affecting:
 
 `jakarta.validation:jakarta.validation-api@3.1.1`
 
-At the time of the analysis, no suitable stable patched version was available. The vulnerability is therefore being monitored until an appropriate stable update becomes available.
+- At the time of the analysis, no suitable stable patched version was available. 
+- Only deployments on JDK releases before 24 are affected. Since our project uses JDK 25, it is a false positive. 
+- The vulnerability is therefore being monitored until an appropriate stable update becomes available.
 
 ---
 
