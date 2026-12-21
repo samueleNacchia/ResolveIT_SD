@@ -32,7 +32,7 @@ jobs:
           queries: security-extended
 
       - name: Build project
-        run: mvn clean compile
+        run: mvn compile --file pom.xml -DskipTests -B -e
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4

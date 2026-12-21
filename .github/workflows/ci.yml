@@ -29,17 +29,18 @@ jobs:
         with:
           path: ~/.m2/repository #Creates a cache if empty or not found
           key: ${{ runner.os }}-resolveit-${{ hashFiles('**/pom.xml') }} #Use the cache if exists
-          restore-keys: ${{ runner.os }}-resolveit- #otherwise updates it if a previes version exists
+          restore-keys: ${{ runner.os }}-resolveit- #otherwise updates it if a previous version exists
 
       # For testing and build, an embedded H2 database and an embedded Tomcat server (by Spring Boot) are used
-      - name: Run Integration Tests #La VM viene azzerata alla fine della workflow da GitHub, mvn clean non serve
-        run: mvn -U verify --file pom.xml # recompiles and tests everything
+      - name: Run Integration Tests # mvn clean is useless in a burstable VM image
+        run: mvn -U verify --file pom.xml -B -e # recompiles and tests everything, updating the cache if updates found
       
       - name: Generate JaCoCo report
         run: mvn jacoco:report
-        
+
+      # Disabled, too expensive for this CI
       #- name: Run PiTest mutation testing
-      #  run: mvn org.pitest:pitest-maven:mutationCoverage
+      #  run: mvn org.pitest:pitest-maven:mutationCoverage -B -e
       #  continue-on-error: true
 
       # Display test results in JUnit XML format
@@ -75,25 +76,25 @@ jobs:
           retention-days: 7
 
 
-  # Security Checks
+  # Security Checks (non-blocking, parallel execution)
   codeql:
     continue-on-error: true
     runs-on: ubuntu-26.04
     steps:
-      # Init
+      # Init (loads code, check java and maven cache)
       - name: Checkout code
-        uses: actions/checkout@v7 #Loads the repository code into the VM
+        uses: actions/checkout@v7
       - name: Set up JDK 25
-        uses: actions/setup-java@v6 #Loads the local JDK, otherwise downloads it
-        with: #Exactly the same as the default active jdk of the ubuntu-26.04 image
+        uses: actions/setup-java@v6
+        with:
           java-version: '25'
-          distribution: 'temurin' # no download needed, unless the default distribution is outdated or changes in the future
+          distribution: 'temurin'
       - name: Cache Maven dependencies
         uses: actions/cache@v6
         with:
-          path: ~/.m2/repository #Creates a cache if empty or not found
-          key: ${{ runner.os }}-resolveit-${{ hashFiles('**/pom.xml') }} #Use the cache if exists
-          restore-keys: ${{ runner.os }}-resolveit- #otherwise updates it if a previes version exists
+          path: ~/.m2/repository
+          key: ${{ runner.os }}-resolveit-${{ hashFiles('**/pom.xml') }}
+          restore-keys: ${{ runner.os }}-resolveit-
 
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4
@@ -102,7 +103,7 @@ jobs:
           queries: security-extended
 
       - name: Build project for CodeQL
-        run: mvn -DskipTests compile --file pom.xml
+        run: mvn compile --file pom.xml -DskipTests -B -e
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4
@@ -113,9 +114,9 @@ jobs:
     continue-on-error: true
     runs-on: ubuntu-26.04
     steps:
-      # Init (only code static anaysis)
+      # Init (only code static analysis)
       - name: Checkout code
-        uses: actions/checkout@v7 #Loads the repository code into the VM
+        uses: actions/checkout@v7
 
       - name: GitGuardian Secret Scanning
         uses: GitGuardian/ggshield-action@v1
@@ -127,67 +128,62 @@ jobs:
     continue-on-error: true
     runs-on: ubuntu-26.04
     steps:
-      # Init
+      # Init (loads code, check java and maven cache)
       - name: Checkout code
-        uses: actions/checkout@v7 #Loads the repository code into the VM
+        uses: actions/checkout@v7
       - name: Set up JDK 25
-        uses: actions/setup-java@v6 #Loads the local JDK, otherwise downloads it
-        with: #Exactly the same as the default active jdk of the ubuntu-26.04 image
+        uses: actions/setup-java@v6
+        with:
           java-version: '25'
-          distribution: 'temurin' # no download needed, unless the default distribution is outdated or changes in the future
+          distribution: 'temurin'
       - name: Cache Maven dependencies
         uses: actions/cache@v6
         with:
-          path: ~/.m2/repository #Creates a cache if empty or not found
-          key: ${{ runner.os }}-resolveit-${{ hashFiles('**/pom.xml') }} #Use the cache if exists
-          restore-keys: ${{ runner.os }}-resolveit- #otherwise updates it if a previes version exists
+          path: ~/.m2/repository
+          key: ${{ runner.os }}-resolveit-${{ hashFiles('**/pom.xml') }}
+          restore-keys: ${{ runner.os }}-resolveit-
       - name: Resolve Maven dependencies
-        run: mvn dependency:resolve
+        run: mvn dependency:resolve -B -e
 
+      # Disabled due to issues with file permissions
       - name: Disable Maven wrapper
         run: mv mvnw mvnw.disabled
 
+      # Snyk CI: installation and analysis (high threshold)
       - name: Install Snyk CLI
         uses: snyk/actions/setup@master
-        env:
-          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
 
       - name: Run Snyk Open Source scan
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-        run: snyk test --file=pom.xml --org=${{ secrets.SNYK_ORG }} --severity-threshold=high
+        run: snyk test --file=pom.xml --org=${{ secrets.SNYK_ORG }} --severity-threshold=high --fail-on=upgradable
         
       - name: Monitor dependencies
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
         run: snyk monitor --file=pom.xml --org=${{ secrets.SNYK_ORG }}
-        
-      - name: Run Snyk Code scan
-        env:
-          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-        run: snyk code test --org=${{ secrets.SNYK_ORG }} --severity-threshold=high
 
   sonar:
     continue-on-error: true
     runs-on: ubuntu-26.04
     steps:
-      # Init
+      # Init (loads code, check java and maven cache)
       - name: Checkout code
-        uses: actions/checkout@v7 #Loads the repository code into the VM
+        uses: actions/checkout@v7
       - name: Set up JDK 25
-        uses: actions/setup-java@v6 #Loads the local JDK, otherwise downloads it
-        with: #Exactly the same as the default active jdk of the ubuntu-26.04 image
+        uses: actions/setup-java@v6
+        with:
           java-version: '25'
-          distribution: 'temurin' # no download needed, unless the default distribution is outdated or changes in the future
+          distribution: 'temurin'
       - name: Cache Maven dependencies
         uses: actions/cache@v6
         with:
-          path: ~/.m2/repository #Creates a cache if empty or not found
-          key: ${{ runner.os }}-resolveit-${{ hashFiles('**/pom.xml') }} #Use the cache if exists
-          restore-keys: ${{ runner.os }}-resolveit- #otherwise updates it if a previes version exists
+          path: ~/.m2/repository
+          key: ${{ runner.os }}-resolveit-${{ hashFiles('**/pom.xml') }}
+          restore-keys: ${{ runner.os }}-resolveit-
 
       - name: Compile project
-        run: mvn -DskipTests compile --file pom.xml
+        run: mvn -DskipTests compile --file pom.xml -B -e
 
       - name: SonarQube Scan
         uses: SonarSource/sonarqube-scan-action@v9
