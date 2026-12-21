@@ -186,7 +186,7 @@ jobs:
         run: mvn compile --file pom.xml -DskipTests -B
 
       - name: Cache SonarQube packages
-        uses: actions/cache@6
+        uses: actions/cache@v6
         with:
           path: ~/.sonar/cache
           key: ${{ runner.os }}-sonar
