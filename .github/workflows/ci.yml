@@ -102,8 +102,8 @@ jobs:
           languages: java-kotlin
           queries: security-extended
 
-      - name: Build project for CodeQL
-        run: mvn compile --file pom.xml -DskipTests -B -e
+      - name: Compile project for CodeQL
+        run: mvn compile --file pom.xml -DskipTests -B
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4
@@ -182,9 +182,16 @@ jobs:
           key: ${{ runner.os }}-resolveit-${{ hashFiles('**/pom.xml') }}
           restore-keys: ${{ runner.os }}-resolveit-
 
-      - name: Compile project
-        run: mvn -DskipTests compile --file pom.xml -B -e
+      - name: Compile project for SonarQube
+        run: mvn compile --file pom.xml -DskipTests -B
 
+      - name: Cache SonarQube packages
+        uses: actions/cache@6
+        with:
+          path: ~/.sonar/cache
+          key: ${{ runner.os }}-sonar
+          restore-keys: ${{ runner.os }}-sonar
+          
       - name: SonarQube Scan
         uses: SonarSource/sonarqube-scan-action@v9
         env:
