@@ -158,13 +158,25 @@ The only unresolved issue is the low-severity vulnerability affecting:
 
 ### 2.3. Code Quality and Security Analysis — SonarQube Cloud
 
-TODO: Summarize the code quality metrics provided by SonarQube Cloud and describe any improvements made.
 
-- Security vulnerabilities and security hotspots.
-- Code smells and maintainability issues.
-- Reliability and potential bugs.
-- Quality Gate results.
-- Improvements introduced following the analysis.
+Static analysis was performed using **SonarQube Cloud** to evaluate code quality, reliability, and security.
+
+#### Analysis Summary (Before vs. After)
+
+| Open Issues | Before | After |
+|---|---:|---:|
+| Security  | `33` | `31` |
+| Reliability | `39` | `39` |
+| Maintainability| `5` | `5` |
+
+#### Key Issues Identified
+The remediation effort focused exclusively on **High-severity issues** reported by SonarQube Cloud:
+
+- **Persistent Entity Exposed in `CategoriaController.java` — Vulnerability (Resolved):**  
+  `CategoriaController` (`addCategoria`, `updateCategoria`) accepted the JPA `@Entity` `Categoria` directly as a `@ModelAttribute` parameter. The issue was resolved by introducing `CategoriaDTO` in `it.unisa.resolveIt.categoria.dto` and mapping it to the `Categoria` entity before calling the service layer.
+
+- **Unpinned Dependency Commit Hash in `ci.yml` and `docker-build.yml` — High Severity (`Open`):**  
+  SonarQube reported the rule *"Use full commit SHA hash for this dependency"* to prevent supply-chain risks from mutable tags or branch references.
 
 ---
 
