@@ -3,7 +3,6 @@ package it.unisa.resolveIt.model.entity;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 
 import java.util.Objects;
@@ -68,21 +67,21 @@ public class Categoria {
         return ID_C;
     }
 
-    public void setID_C(int ID_C) {
+    public void setID_C(long ID_C) {
         if (ID_C < 0) {
             throw new IllegalArgumentException("ID categoria non valido");
         }
         this.ID_C = ID_C;
     }
     public boolean disable  (){
-        if (stato == true)
+        if (stato)
         {   stato = false;
             return true;
         }
         else return false;
     }
     public boolean enable  (){
-        if (stato == false)
+        if (!stato)
         {   stato = true;
             return true;
         }

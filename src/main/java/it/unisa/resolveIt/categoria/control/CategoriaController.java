@@ -1,5 +1,6 @@
 package it.unisa.resolveIt.categoria.control;
 
+import it.unisa.resolveIt.categoria.dto.CategoriaDTO;
 import it.unisa.resolveIt.categoria.service.CategoriaImpl;
 import it.unisa.resolveIt.model.entity.Categoria;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,8 +38,9 @@ public class CategoriaController {
     }
 
     @PostMapping("/addCategoria")
-    public String addCategoria(@ModelAttribute Categoria categoria) {
+    public String addCategoria(@ModelAttribute CategoriaDTO categoriaDTO) {
         try {
+            Categoria categoria = new Categoria(categoriaDTO.getNome(), categoriaDTO.getStato());
             categoriaImpl.addCategoria(categoria);
             return "redirect:/gestore?section=categories&success";
         } catch (Exception e) {
@@ -46,9 +48,12 @@ public class CategoriaController {
             return "redirect:/gestore?section=categories&error";
         }
     }
+
     @PostMapping("/updateCategoria")
-    public String updateCategoria(@ModelAttribute Categoria categoria) {
+    public String updateCategoria(@ModelAttribute CategoriaDTO categoriaDTO) {
         try {
+            Categoria categoria = new Categoria(categoriaDTO.getNome(), categoriaDTO.getStato());
+            categoria.setID_C(categoriaDTO.getID_C());
             categoriaImpl.updateCategoria(categoria);
             return "redirect:/gestore?section=categories&success";
         } catch (Exception e) {
