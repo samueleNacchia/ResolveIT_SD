@@ -163,11 +163,23 @@ Static analysis was performed using **SonarQube Cloud** to evaluate code quality
 
 #### Analysis Summary (All open issues , Before vs. After)
 
-| Open Issues | Before | After |
-|---|---:|---:|
-| Security  | `33` | `31` |
-| Reliability | `39` | `39` |
-| Maintainability| `5` | `5` |
+| Issues Type| All Before | Critical-High | Medium-Low | 
+|:-:|:-:|:-:|:-:|
+| Security  | `33` | `12` | `21` |
+| Reliability | `39` | `0` | `39` |
+| Maintainability | `5` | `0` | `5` |
+
+| Issues Type| All After | Critical-High | Medium-Low | 
+|:-:|:-:|:-:|:-:|
+| Security  | `21` |`0` |`21` |
+| Reliability | `39` |`0` |`39` |
+| Maintainability | `5` |`0` |`5` | 
+
+| Issues Type| Fixed |
+|:-:|:-:|
+| Security  |`12`|
+| Reliability| `0` |
+| Maintainability | `0` |
 
 #### Key Issues Identified
 The remediation effort focused on **High-severity issues** reported by SonarQube Cloud:
