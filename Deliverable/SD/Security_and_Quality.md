@@ -158,13 +158,39 @@ The only unresolved issue is the low-severity vulnerability affecting:
 
 ### 2.3. Code Quality and Security Analysis — SonarQube Cloud
 
-TODO: Summarize the code quality metrics provided by SonarQube Cloud and describe any improvements made.
 
-- Security vulnerabilities and security hotspots.
-- Code smells and maintainability issues.
-- Reliability and potential bugs.
-- Quality Gate results.
-- Improvements introduced following the analysis.
+Static analysis was performed using **SonarQube Cloud** to evaluate code quality, reliability, and security.
+
+#### Analysis Summary (All open issues , Before vs. After)
+
+| Issues Type| All Before | Critical-High | Medium-Low | 
+|:-:|:-:|:-:|:-:|
+| Security  | `33` | `12` | `21` |
+| Reliability | `39` | `0` | `39` |
+| Maintainability | `5` | `0` | `5` |
+
+| Issues Type| All After | Critical-High | Medium-Low | 
+|:-:|:-:|:-:|:-:|
+| Security  | `21` |`0` |`21` |
+| Reliability | `39` |`0` |`39` |
+| Maintainability | `5` |`0` |`5` | 
+
+| Issues Type| Fixed |
+|:-:|:-:|
+| Security  |`12`|
+| Reliability| `0` |
+| Maintainability | `0` |
+
+#### Key Issues Identified
+The remediation effort focused on **High-severity issues** reported by SonarQube Cloud:
+
+- **Persistent Entity Exposed in `CategoriaController.java` - (2 High Severity Security issues) —  (`Resolved`):**  
+  - `CategoriaController` (`addCategoria`, `updateCategoria`) accepted the JPA `@Entity` `Categoria` directly as a `@ModelAttribute` parameter. 
+  - The issues were resolved by introducing `CategoriaDTO` in `it.unisa.resolveIt.categoria.dto` and mapping it to the `Categoria` entity before calling the service layer.
+
+- **Unpinned Dependency Commit Hash in `ci.yml` and `docker-build.yml` — (10 High Severity Security issues) - (`Open`):**  
+  - SonarQube reported the rule *"Use full commit SHA hash for this dependency"* to prevent supply-chain risks from mutable tags or branch references.
+  - The issue was resolved by adding an `actions.lock` file mapping the `pinned actions versions` used in the workflows with their `full commit SHA`
 
 ---
 

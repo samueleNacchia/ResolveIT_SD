@@ -4,6 +4,3 @@ secret:
     - "**/*.pdf"
     - "**/*.ico"
     - "**/*.png"
-  matches:
-    - name: hardcoded_test_value_jml
-      match: 3c0a69ac3dc4a5bffd94288a77a13324811f85e35334fbd4c5addbfeda7c4f9f
