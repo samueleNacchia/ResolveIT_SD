@@ -172,14 +172,14 @@ Static analysis was performed using **SonarQube Cloud** to evaluate code quality
 | Issues Type| Open After | Critical| High  | Medium |Low |  Info |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | Security  | `15` | `0` | `0` | `0` |`15`|`0`|
-| Reliability | `39` | `0` | `0` | `39` |`0`|`0`|
-| Maintainability | `5` | `0` | `0` |`0`|`5`|`0`|
+| Reliability | `68` | `0` | `0` | `68` |`0`|`0`|
+| Maintainability | `33` | `0` | `0` |`28`|`5`|`0`|
 
 | Issues Type| Fixed | False Positive | Total Resolved |
 |:-:|:-:|:-:|:-:|
 | Security  |`14`| `4` |`18` |
-| Reliability| `29` | `0` |`29` |
-| Maintainability | `28` | `0` |`28` |
+| Reliability| `0` | `0` |`0` |
+| Maintainability | `0` | `0` |`0` |
 
 #### Key Issues Identified
 The remediation effort focused on the following **High-severity issues** and **Medium-severity issues** reported by SonarQube Cloud:
@@ -194,9 +194,6 @@ The remediation effort focused on the following **High-severity issues** and **M
 
 - **Make sure that no untrusted code is executed from a fork in`docker-build.yml` - (1 High Severity Security issues) — (`Resolved`):**
   - Fixed adding `github.event.workflow_run.head_repository.full_name == github.repository` in `docker-build.yml` checks
-
-- **Remove this field injection and use constructor injection instead - (29 Medium Severity Reliability & Maintainability issues) — (`Resolved`)**
-  - Fix applied in `AccountController`, `GestoreController`, `MyProfileController`, `AccountImpl`, `AutenticazioneImpl`.
 
 - **Avoid expanding secrets in a run block in `ci.yml` — (2 Medium Severity Security issues) - (`Resolved`):**  
   - In the Snyk job, the organization name was passed as a secret in the run block
