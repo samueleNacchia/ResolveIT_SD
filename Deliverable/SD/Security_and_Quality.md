@@ -161,7 +161,7 @@ The only unresolved issue is the low-severity vulnerability affecting:
 
 Static analysis was performed using **SonarQube Cloud** to evaluate code quality, reliability, and security.
 
-#### Analysis Summary (Before vs. After)
+#### Analysis Summary (All open issues , Before vs. After)
 
 | Open Issues | Before | After |
 |---|---:|---:|
@@ -170,13 +170,15 @@ Static analysis was performed using **SonarQube Cloud** to evaluate code quality
 | Maintainability| `5` | `5` |
 
 #### Key Issues Identified
-The remediation effort focused exclusively on **High-severity issues** reported by SonarQube Cloud:
+The remediation effort focused on **High-severity issues** reported by SonarQube Cloud:
 
-- **Persistent Entity Exposed in `CategoriaController.java` — Vulnerability (Resolved):**  
-  `CategoriaController` (`addCategoria`, `updateCategoria`) accepted the JPA `@Entity` `Categoria` directly as a `@ModelAttribute` parameter. The issue was resolved by introducing `CategoriaDTO` in `it.unisa.resolveIt.categoria.dto` and mapping it to the `Categoria` entity before calling the service layer.
+- **Persistent Entity Exposed in `CategoriaController.java` - (2 High Severity Security issues) —  (`Resolved`):**  
+  - `CategoriaController` (`addCategoria`, `updateCategoria`) accepted the JPA `@Entity` `Categoria` directly as a `@ModelAttribute` parameter. 
+  - The issues were resolved by introducing `CategoriaDTO` in `it.unisa.resolveIt.categoria.dto` and mapping it to the `Categoria` entity before calling the service layer.
 
-- **Unpinned Dependency Commit Hash in `ci.yml` and `docker-build.yml` — High Severity (`Open`):**  
-  SonarQube reported the rule *"Use full commit SHA hash for this dependency"* to prevent supply-chain risks from mutable tags or branch references.
+- **Unpinned Dependency Commit Hash in `ci.yml` and `docker-build.yml` — (10 High Severity Security issues) - (`Open`):**  
+  - SonarQube reported the rule *"Use full commit SHA hash for this dependency"* to prevent supply-chain risks from mutable tags or branch references.
+  - The issue was resolved by adding an `actions.lock` file mapping the `pinned actions versions` used in the workflows with their `full commit SHA`
 
 ---
 
