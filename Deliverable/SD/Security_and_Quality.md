@@ -163,34 +163,41 @@ Static analysis was performed using **SonarQube Cloud** to evaluate code quality
 
 #### Analysis Summary (All open issues , Before vs. After)
 
-| Issues Type| All Before | Critical-High | Medium-Low | 
-|:-:|:-:|:-:|:-:|
-| Security  | `33` | `12` | `21` |
-| Reliability | `39` | `0` | `39` |
-| Maintainability | `5` | `0` | `5` |
+| Issues Type| Open Before | Critical| High  | Medium |Low | Info |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| Security  | `33` | `0` | `12` | `6` |`15`|`0`|
+| Reliability | `68` | `0` | `0` | `68` |`0`|`0`|
+| Maintainability | `33` | `0` | `0` |`28`|`5`|`0`|
 
-| Issues Type| All After | Critical-High | Medium-Low | 
-|:-:|:-:|:-:|:-:|
-| Security  | `21` |`0` |`21` |
-| Reliability | `39` |`0` |`39` |
-| Maintainability | `5` |`0` |`5` | 
+| Issues Type| Open After | Critical| High  | Medium |Low |  Info |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| Security  | `15` | `0` | `0` | `0` |`15`|`0`|
+| Reliability | `68` | `0` | `0` | `68` |`0`|`0`|
+| Maintainability | `33` | `0` | `0` |`28`|`5`|`0`|
 
-| Issues Type| Fixed |
-|:-:|:-:|
-| Security  |`12`|
-| Reliability| `0` |
-| Maintainability | `0` |
+| Issues Type| Fixed | False Positive | Total Resolved |
+|:-:|:-:|:-:|:-:|
+| Security  |`14`| `4` |`18` |
+| Reliability| `0` | `0` |`0` |
+| Maintainability | `0` | `0` |`0` |
 
 #### Key Issues Identified
-The remediation effort focused on **High-severity issues** reported by SonarQube Cloud:
+The remediation effort focused on the following **High-severity issues** and **Medium-severity issues** reported by SonarQube Cloud:
 
-- **Persistent Entity Exposed in `CategoriaController.java` - (2 High Severity Security issues) —  (`Resolved`):**  
+- **Persistent Entity Exposed in `CategoriaController.java` - (2 High Severity Security issues) — (`Resolved`):**  
   - `CategoriaController` (`addCategoria`, `updateCategoria`) accepted the JPA `@Entity` `Categoria` directly as a `@ModelAttribute` parameter. 
-  - The issues were resolved by introducing `CategoriaDTO` in `it.unisa.resolveIt.categoria.dto` and mapping it to the `Categoria` entity before calling the service layer.
+  - The issue was resolved by introducing `CategoriaDTO` in `it.unisa.resolveIt.categoria.dto` and mapping it to the `Categoria` entity before calling the service layer.
 
-- **Unpinned Dependency Commit Hash in `ci.yml` and `docker-build.yml` — (10 High Severity Security issues) - (`Open`):**  
+- **Unpinned Dependency Commit Hash in `ci.yml` and `docker-build.yml` — (9 High Severity Security issues) — (`Resolved`):**  
   - SonarQube reported the rule *"Use full commit SHA hash for this dependency"* to prevent supply-chain risks from mutable tags or branch references.
   - The issue was resolved by adding an `actions.lock` file mapping the `pinned actions versions` used in the workflows with their `full commit SHA`
+
+- **Make sure that no untrusted code is executed from a fork in`docker-build.yml` - (1 High Severity Security issues) — (`Resolved`):**
+  - Fixed adding `github.event.workflow_run.head_repository.full_name == github.repository` in `docker-build.yml` checks
+
+- **Avoid expanding secrets in a run block in `ci.yml` — (2 Medium Severity Security issues) - (`Resolved`):**  
+  - In the Snyk job, the organization name was passed as a secret in the run block
+  - The issue was resolved by using the secret from the action env instead
 
 ---
 

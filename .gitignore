@@ -61,5 +61,6 @@ replay_pid*
 # Environment variables / Secrets
 .env
 
-# SonarQube Plugin Temp
+# SonarQube Scanner and Plugin Temp
 .sonar
+.scannerwork
