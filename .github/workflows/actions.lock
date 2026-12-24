@@ -14,7 +14,6 @@ workflows:
         - 'gitguardian/ggshield-action@v1.57.0'
         - 'github/codeql-action@v4.39.7'
         - 'snyk/actions@v1.0.0'
-        - 'sonarsource/sonarqube-scan-action@v9.0.0'
     '.github/workflows/codeql-analysis.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-java@v6.3.0'
@@ -105,8 +104,3 @@ dependencies:
         commit: 'sha1-9adf32b1121593767fc3c057af55b55db032dc04'
         owner_id: 12959162
         repo_id: 208654109
-    'sonarsource/sonarqube-scan-action@v9.0.0':
-        ref: 'v9.0.0'
-        commit: 'sha1-df8fcbf68e4d0aa897a60b23717c13dec6bfe079'
-        owner_id: 545988
-        repo_id: 366408409
