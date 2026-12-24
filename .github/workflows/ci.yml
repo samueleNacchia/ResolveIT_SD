@@ -91,6 +91,7 @@ jobs:
 
   # Security Checks (non-blocking, parallel execution)
   codeql:
+    needs: ci
     continue-on-error: true
     runs-on: ubuntu-26.04
     permissions:
@@ -127,6 +128,7 @@ jobs:
           category: "/language:java"
 
   gitguardian:
+    needs: ci
     continue-on-error: true
     runs-on: ubuntu-26.04
     permissions:
@@ -145,6 +147,7 @@ jobs:
           GITGUARDIAN_API_KEY: ${{ secrets.GITGUARDIAN_API_KEY }}
           
   snyk:
+    needs: ci
     continue-on-error: true
     runs-on: ubuntu-26.04
     permissions:
@@ -166,18 +169,20 @@ jobs:
           restore-keys: ${{ runner.os }}-resolveit-
 
       # Snyk CI: installation and maven dependency analysis (high threshold)
+      - name: Install Snyk CLI
+        uses: snyk/actions/setup@v1.0.0
+
       - name: Run Snyk Open Source scan
-        uses: snyk/actions/maven@v1.0.0
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
           SNYK_ORG: ${{ secrets.SNYK_ORG }}
-        with:
-          args: >-
-            --maven-skip-wrapper
-            --file=pom.xml
-            --org=$SNYK_ORG
-            --severity-threshold=high
-            --fail-on=upgradable
+        run: >-
+          snyk test
+          --maven-skip-wrapper
+          --file=pom.xml
+          --org="$SNYK_ORG"
+          --severity-threshold=high
+          --fail-on=upgradable
 
   sonar:
     needs: ci
