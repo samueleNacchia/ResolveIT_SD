@@ -6,13 +6,14 @@ workflows:
     '.github/workflows/ci.yml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
+        - 'actions/download-artifact@v8.0.2'
         - 'actions/setup-java@v6.3.0'
         - 'actions/upload-artifact@v7.0.2'
         - 'codecov/codecov-action@v7.1.1'
         - 'dorny/test-reporter@v3.3.3'
         - 'gitguardian/ggshield-action@v1.57.0'
         - 'github/codeql-action@v4.39.7'
-        - 'snyk/actions@master'
+        - 'snyk/actions@v1.0.0'
         - 'sonarsource/sonarqube-scan-action@v9.0.0'
     '.github/workflows/codeql-analysis.yml':
         - 'actions/checkout@v7.0.1'
@@ -99,9 +100,9 @@ dependencies:
         commit: 'sha1-536ab0cf61cdc964bbc218ac93b5274e7c297b2c'
         owner_id: 9919
         repo_id: 259445878
-    'snyk/actions@master':
-        ref: 'master'
-        commit: 'sha1-11b673cfb4b0dc0d860a1323caa199d54950dcce'
+    'snyk/actions@v1.0.0':
+        ref: 'v1.0.0'
+        commit: 'sha1-9adf32b1121593767fc3c057af55b55db032dc04'
         owner_id: 12959162
         repo_id: 208654109
     'sonarsource/sonarqube-scan-action@v9.0.0':
