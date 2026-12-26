@@ -35,7 +35,7 @@ jobs:
 
       # For testing and build, an embedded H2 database and an embedded Tomcat server (by Spring Boot) are used
       - name: Run Integration Tests # mvn clean is useless in a burstable VM image
-        run: mvn -U verify --file pom.xml -B -e # recompiles and tests everything, updating the cache if updates found
+        run: mvn verify --file pom.xml -B -e # recompiles and tests everything
       
       - name: Generate JaCoCo report
         run: mvn jacoco:report
@@ -68,7 +68,7 @@ jobs:
       # Jar upload
       - name: Upload JAR artifact
         uses: actions/upload-artifact@v7.0.2
-        if: success()
+        if: github.event_name == 'push' && success()
         with:
           name: resolveit-${{ github.sha }}
           path: |
@@ -91,10 +91,10 @@ jobs:
           retention-days: 7
 
 
-  # Security Checks (non-blocking, parallel execution)
+  # Security Checks (parallel execution, fails CI on error)
   codeql:
     needs: ci
-    continue-on-error: true
+    if: github.actor != 'dependabot[bot]'
     runs-on: ubuntu-26.04
     permissions:
       contents: read
@@ -120,9 +120,9 @@ jobs:
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4.39.7
         with:
-          languages: java-kotlin
+          languages: java
           queries: security-extended
-          build-mode: none
+          build-mode: none # build not needed since no additional source code is generated to analyze
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4.39.7
@@ -131,7 +131,7 @@ jobs:
 
   gitguardian:
     needs: ci
-    continue-on-error: true
+    if: github.actor != 'dependabot[bot]'
     runs-on: ubuntu-26.04
     permissions:
       contents: read
@@ -150,7 +150,6 @@ jobs:
           
   snyk:
     needs: ci
-    continue-on-error: true
     runs-on: ubuntu-26.04
     permissions:
       contents: read
@@ -190,7 +189,7 @@ jobs:
 
   sonar:
     needs: ci
-    continue-on-error: true
+    if: github.actor != 'dependabot[bot]'
     runs-on: ubuntu-26.04
     permissions:
       contents: read
@@ -198,6 +197,8 @@ jobs:
       # Init (loads code, check java and maven cache)
       - name: Checkout code
         uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0 #Reads all commit history
 
       - name: Set up JDK 25
         uses: actions/setup-java@v6.3.0
@@ -230,26 +231,12 @@ jobs:
           key: ${{ runner.os }}-sonar
           restore-keys: ${{ runner.os }}-sonar
 
-      #- name: SonarQube Scan
-      #  uses: SonarSource/sonarqube-scan-action@v9.0.0
-      #  env:
-      #    SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-      #    SONAR_HOST_URL: https://sonarcloud.io
-      #  with:
-      #    args: >
-      #      -Dsonar.projectKey=${{ secrets.SONAR_PROJECT_KEY }}
-      #      -Dsonar.organization=${{ secrets.SONAR_ORGANIZATION_KEY }}
-
-      - name: SonarQube Cloud Analysis with SonarScanner for Maven
+      - name: SonarQube Scan
+        uses: SonarSource/sonarqube-scan-action@v9.0.0
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: https://sonarcloud.io
-          SONAR_PROJECT_KEY: ${{ secrets.SONAR_PROJECT_KEY }}
-          SONAR_ORGANIZATION_KEY: ${{ secrets.SONAR_ORGANIZATION_KEY }}
-        run: >
-          mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
-          -Dsonar.projectKey="$SONAR_PROJECT_KEY"
-          -Dsonar.organization="$SONAR_ORGANIZATION_KEY"
-
-
-    
+        with:
+          args: >
+            -Dsonar.projectKey=${{ secrets.SONAR_PROJECT_KEY }}
+            -Dsonar.organization=${{ secrets.SONAR_ORGANIZATION_KEY }}
